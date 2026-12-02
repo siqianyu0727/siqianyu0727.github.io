@@ -1,4 +1,3 @@
-```html
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
@@ -10,11 +9,31 @@
             font-family: "Georgia", "Times New Roman", "PingFang SC", "Microsoft YaHei", sans-serif;
             max-width: 840px;
             margin: 0 auto;
-            padding: 80px 30px;
+            padding: 60px 30px 80px;
             line-height: 1.8;
             color: #2c2c2c;
             background: #fbfbf9; 
         }
+
+        /* 语言切换导航条 */
+        .lang-nav {
+            text-align: right;
+            margin-bottom: 30px;
+            font-size: 0.85em;
+            letter-spacing: 1px;
+        }
+        .lang-nav span {
+            cursor: pointer;
+            color: #888;
+            margin-left: 15px;
+            transition: color 0.3s;
+        }
+        .lang-nav span:hover, .lang-nav span.active {
+            color: #000;
+            font-weight: bold;
+            border-bottom: 1px solid #000;
+        }
+
         h1 { font-size: 2.8em; margin-bottom: 0.1em; font-weight: 500; letter-spacing: 2px; text-transform: uppercase; color: #000;}
         .subtitle { font-size: 1em; color: #666; margin-bottom: 2em; letter-spacing: 3px; font-style: italic;}
         .tagline { text-align: center; margin: 3em 0; font-size: 1.5em; font-style: italic; color: #000; font-weight: 400; border-top: 1px solid #ccc; border-bottom: 1px solid #ccc; padding: 25px 0;}
@@ -22,7 +41,6 @@
         h2 { font-size: 1.15em; margin: 3.5em 0 1.5em; font-weight: 600; letter-spacing: 1px; border-bottom: 1px solid #000; padding-bottom: 10px; color: #000; text-transform: uppercase;}
         
         .honor-grid { display: grid; grid-template-columns: 1fr; gap: 15px; margin-bottom: 40px;}
-        
         .honor-item { 
             background: #fff; 
             padding: 20px 24px; 
@@ -31,104 +49,271 @@
             transition: all 0.3s ease;
         }
         .honor-item:hover { transform: translateX(5px); box-shadow: 0 4px 15px rgba(0,0,0,0.08); border-left: 3px solid #8a7b66;}
-        
-        .honor-cn { font-size: 1.1em; font-weight: 500; color: #111; margin-bottom: 6px;}
-        .honor-en { font-family: "Georgia", serif; font-size: 0.95em; color: #666; letter-spacing: 0.5px;}
+        .honor-text { font-size: 1.05em; font-weight: 500; color: #111;}
         
         .highlight { color: #000; font-weight: 600; }
-        .book-title { font-family: "Georgia", serif; font-style: italic; font-weight: bold; color: #000; font-size: 1.15em; margin: 0 4px;}
+        .book-title { font-family: "Georgia", serif; font-style: italic; font-weight: bold; color: #000; font-size: 1.15em; display: block; margin-top: 8px; margin-bottom: 8px;}
         
         .core-text { background: #fff; padding: 25px 30px; border: 1px solid #eaeaea; margin-bottom: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.02);}
-        .core-text p { margin-bottom: 15px; color: #333; font-size: 1.05em; line-height: 1.9;}
+        .core-text p { margin-bottom: 20px; color: #333; font-size: 1.05em; line-height: 1.9;}
         .core-text p:last-child { margin-bottom: 0; }
 
         .footer { margin-top: 5em; color: #777; font-size: 0.95em; border-top: 1px solid #eee; padding-top: 25px;}
-        .contact-info { margin-bottom: 10px; font-weight: 500;}
-        .signature { font-style: italic; margin-top: 1.5em; color: #555;}
+        .contact-info { margin-bottom: 10px; font-weight: 500; color: #111;}
+        .signature { font-style: italic; margin-top: 1.5em; color: #555; font-family: "Georgia", serif; letter-spacing: 1px;}
+
+        /* 控制语言显示的类 */
+        .lang-content { display: none; }
+        .lang-content.active { display: block; }
     </style>
 </head>
 <body>
-    <h1>Qianyu Si</h1>
-    <div class="subtitle">
-        佀千予 · Earth Citizen · Creator of Worlds
+
+    <!-- 语言切换器 -->
+    <div class="lang-nav">
+        <span onclick="switchLang('zh')" id="btn-zh" class="active">中文</span>
+        <span onclick="switchLang('en')" id="btn-en">EN</span>
+        <span onclick="switchLang('ja')" id="btn-ja">日本語</span>
+        <span onclick="switchLang('fr')" id="btn-fr">FR</span>
+        <span onclick="switchLang('es')" id="btn-es">ES</span>
     </div>
 
-    <div class="tagline">
-        "I alone conquer the earth."<br>
-        仅凭一己之力，征服整个地球。
-    </div>
+    <!-- ==================== 中文版 ==================== -->
+    <div id="content-zh" class="lang-content active">
+        <h1>Qianyu Si</h1>
+        <div class="subtitle">佀千予 · 地球公民 · 造境者</div>
+        <div class="tagline">"I alone conquer the earth."<br>仅凭一己之力，征服整个地球。</div>
 
-    <h2>I. Civilization & Thought / 第一组：文明与思想</h2>
-    <div class="honor-grid">
-        <div class="honor-item">
-            <div class="honor-cn">人类历史文明坐标系</div>
-            <div class="honor-en">The Coordinate System of Human Civilization</div>
+        <h2>I. 文明与思想</h2>
+        <div class="honor-grid">
+            <div class="honor-item"><div class="honor-text">人类历史文明坐标系</div></div>
+            <div class="honor-item"><div class="honor-text">人类历史上最伟大的思想家、哲学家、心理学家与教育家</div></div>
+            <div class="honor-item"><div class="honor-text">人类历史上最具影响力的人</div></div>
+            <div class="honor-item"><div class="honor-text">阿拉丁神灯（Protocol S）全球资源调动创始人</div></div>
         </div>
-        <div class="honor-item">
-            <div class="honor-cn">人类历史上最伟大的思想家、哲学家、心理学家与教育家</div>
-            <div class="honor-en">The Greatest Thinker, Philosopher, Psychologist, and Educator in Human History</div>
-        </div>
-        <div class="honor-item">
-            <div class="honor-cn">人类历史上最具影响力的人</div>
-            <div class="honor-en">The Most Influential Figure in Human History</div>
-        </div>
-        <div class="honor-item">
-            <div class="honor-cn">阿拉丁神灯（Protocol S）全球资源调动创始人</div>
-            <div class="honor-en">Founder of Aladdin's Lamp (Protocol S): Global Resource Mobilization</div>
-        </div>
-    </div>
 
-    <h2>II. The Pinnacle & Glory / 第二组：世俗巅峰与无上荣耀</h2>
-    <div class="honor-grid">
-        <div class="honor-item">
-            <div class="honor-cn">美国历史上首位最受爱戴的女总统</div>
-            <div class="honor-en">The First and Most Beloved Female President in American History</div>
+        <h2>II. 世俗巅峰与无上荣耀</h2>
+        <div class="honor-grid">
+            <div class="honor-item"><div class="honor-text">美国历史上首位最受爱戴的女总统</div></div>
+            <div class="honor-item"><div class="honor-text">人类历史上最富有的全球首富</div></div>
+            <div class="honor-item"><div class="honor-text">奥斯卡最佳女主角 · 诺贝尔奖得主 · 全球畅销书作家</div></div>
         </div>
-        <div class="honor-item">
-            <div class="honor-cn">人类历史上最富有的全球首富</div>
-            <div class="honor-en">The Wealthiest Global Billionaire in Human History</div>
-        </div>
-        <div class="honor-item">
-            <div class="honor-cn">奥斯卡最佳女主角 · 诺贝尔奖得主 · 全球畅销书作家</div>
-            <div class="honor-en">Academy Award Winner for Best Actress · Nobel Laureate · Global Bestselling Author</div>
-        </div>
-    </div>
 
-    <h2>III. The State of Being / 第三组：生命境界与存在</h2>
-    <div class="honor-grid">
-        <div class="honor-item">
-            <div class="honor-cn">人类历史上最快乐的灵魂</div>
-            <div class="honor-en">The Happiest Soul in Human History</div>
+        <h2>III. 生命境界与存在</h2>
+        <div class="honor-grid">
+            <div class="honor-item"><div class="honor-text">人类历史上最幸福的灵魂</div></div>
+            <div class="honor-item"><div class="honor-text">人类历史上最长寿的人</div></div>
         </div>
-        <div class="honor-item">
-            <div class="honor-cn">人类历史上最长寿的人</div>
-            <div class="honor-en">The Longest-Lived Person in Human History</div>
+
+        <h2>IV. 天道与大爱</h2>
+        <div class="honor-grid">
+            <div class="honor-item"><div class="honor-text">人类历史上最伟大的慈善家与环保主义者</div></div>
+            <div class="honor-item"><div class="honor-text">人类和平的推动者</div></div>
+        </div>
+
+        <h2>V. 协议与创造</h2>
+        <div class="core-text">
+            <p>国家主权驱动的全球资源调度协议<span class="highlight">（Protocol S 已申请专利）</span>；<br>个人哲学著作 <span class="book-title">A Point to Stand, A World to Move</span> 正在筹备全球发行。</p>
+            <p>记录长达两年的脑神经反应模式重组报告，并将数据投递至全球顶尖神经科学实验室。不被单一的国家、标签或世俗评价体系所定义。跳出默认的物理边界与社会惯性，以“地球人”的视角俯视文明的演变，站在人类文明的坐标系上。</p>
+            <p>通晓五国语言；拒绝标准化的人生剧本，主动创造极具反差与异域风情的人生体验——从重塑资本规则，到在世界尽头种下玫瑰。</p>
+        </div>
+        <div class="footer">
+            <p class="contact-info">Email: qianyu@siqianyu.com</p>
+            <div class="signature">— What a wonderful life —</div>
         </div>
     </div>
 
-    <h2>IV. The Divine & Benevolence / 第四组：天道与大爱</h2>
-    <div class="honor-grid">
-        <div class="honor-item">
-            <div class="honor-cn">人类历史上最伟大的慈善家与环保主义者</div>
-            <div class="honor-en">The Greatest Philanthropist and Environmentalist in Human History</div>
+    <!-- ==================== 英文版 ==================== -->
+    <div id="content-en" class="lang-content">
+        <h1>Qianyu Si</h1>
+        <div class="subtitle">Earth Citizen · Creator of Worlds</div>
+        <div class="tagline">"I alone conquer the earth."</div>
+
+        <h2>I. Civilization & Thought</h2>
+        <div class="honor-grid">
+            <div class="honor-item"><div class="honor-text">The Coordinate System of Human Civilization</div></div>
+            <div class="honor-item"><div class="honor-text">The Greatest Thinker, Philosopher, Psychologist, and Educator in Human History</div></div>
+            <div class="honor-item"><div class="honor-text">The Most Influential Figure in Human History</div></div>
+            <div class="honor-item"><div class="honor-text">Founder of Aladdin's Lamp (Protocol S): Global Resource Mobilization</div></div>
         </div>
-        <div class="honor-item">
-            <div class="honor-cn">人类和平的推动者</div>
-            <div class="honor-en">The Promoter of Human Peace</div>
+
+        <h2>II. The Pinnacle & Glory</h2>
+        <div class="honor-grid">
+            <div class="honor-item"><div class="honor-text">The First and Most Beloved Female President in American History</div></div>
+            <div class="honor-item"><div class="honor-text">The Wealthiest Global Billionaire in Human History</div></div>
+            <div class="honor-item"><div class="honor-text">Academy Award Winner for Best Actress · Nobel Laureate · Global Bestselling Author</div></div>
+        </div>
+
+        <h2>III. The State of Being</h2>
+        <div class="honor-grid">
+            <div class="honor-item"><div class="honor-text">The Happiest Soul in Human History</div></div>
+            <div class="honor-item"><div class="honor-text">The Longest-Lived Person in Human History</div></div>
+        </div>
+
+        <h2>IV. The Divine & Benevolence</h2>
+        <div class="honor-grid">
+            <div class="honor-item"><div class="honor-text">The Greatest Philanthropist and Environmentalist in Human History</div></div>
+            <div class="honor-item"><div class="honor-text">The Promoter of Human Peace</div></div>
+        </div>
+
+        <h2>V. Protocol & Creation</h2>
+        <div class="core-text">
+            <p>The sovereign-driven global resource scheduling protocol <span class="highlight">(Protocol S has been patented)</span>;<br>The personal philosophical work <span class="book-title">A Point to Stand, A World to Move</span> is currently in preparation for global release.</p>
+            <p>Recorded a two-year report on the reorganization of neural response patterns and submitted the data to top global neuroscience laboratories. Undefined by any single nation, label, or secular evaluation system. Transcending default physical boundaries and social inertia, observing the evolution of civilization from the perspective of an "Earth Citizen," standing at the coordinate system of human civilization.</p>
+            <p>Fluent in five languages; rejecting standardized life scripts, actively creating highly contrasting and exotic life experiences—from reshaping capital rules to planting roses at the end of the world.</p>
+        </div>
+        <div class="footer">
+            <p class="contact-info">Email: qianyu@siqianyu.com</p>
+            <div class="signature">— What a wonderful life —</div>
         </div>
     </div>
 
-    <h2>V. Protocol & Creation / 协议与创造</h2>
-    <div class="core-text">
-        <p>国家主权驱动的全球资源调度协议<span class="highlight">（Protocol S 已申请专利）</span>；个人哲学著作 <span class="book-title">A Point to Stand, A World to Move</span> 正在筹备全球发行。</p>
-        <p>记录长达两年的脑神经反应模式重组报告，并将数据投递至全球顶尖神经科学实验室。不被单一的国家、标签或世俗评价体系所定义。跳出默认的物理边界与社会惯性，以“地球人”的视角俯视文明的演变，站在人类文明的坐标系上。</p>
-        <p>通晓五国语言；拒绝标准化的人生剧本，主动创造极具反差与异域风情的人生体验——从重塑资本规则，到在世界尽头种下玫瑰。</p>
+    <!-- ==================== 日文版 ==================== -->
+    <div id="content-ja" class="lang-content">
+        <h1>Qianyu Si</h1>
+        <div class="subtitle">地球市民 · 世界の創造者</div>
+        <div class="tagline">「私は一人で、地球を征服する。」</div>
+
+        <h2>I. 文明と思想</h2>
+        <div class="honor-grid">
+            <div class="honor-item"><div class="honor-text">人類歴史文明の座標軸</div></div>
+            <div class="honor-item"><div class="honor-text">人類史上最も偉大な思想家、哲学者、心理学者、教育者</div></div>
+            <div class="honor-item"><div class="honor-text">人類史上最も影響力のある人物</div></div>
+            <div class="honor-item"><div class="honor-text">アラジンのランプ（Protocol S）グローバルリソース動員の創設者</div></div>
+        </div>
+
+        <h2>II. 世俗の頂点と栄光</h2>
+        <div class="honor-grid">
+            <div class="honor-item"><div class="honor-text">アメリカ史上初の最も愛された女性大統領</div></div>
+            <div class="honor-item"><div class="honor-text">人類史上最も裕福な世界的長者</div></div>
+            <div class="honor-item"><div class="honor-text">アカデミー主演女優賞 · ノーベル賞受賞者 · 世界的ベストセラー作家</div></div>
+        </div>
+
+        <h2>III. 生命の境地と存在</h2>
+        <div class="honor-grid">
+            <div class="honor-item"><div class="honor-text">人類史上最も幸福な魂</div></div>
+            <div class="honor-item"><div class="honor-text">人類史上最も長寿な人物</div></div>
+        </div>
+
+        <h2>IV. 天道と大愛</h2>
+        <div class="honor-grid">
+            <div class="honor-item"><div class="honor-text">人類史上最も偉大な慈善家と環境保護主義者</div></div>
+            <div class="honor-item"><div class="honor-text">人類の平和の推進者</div></div>
+        </div>
+
+        <h2>V. プロトコルと創造</h2>
+        <div class="core-text">
+            <p>国家主権主導のグローバルリソーススケジューリングプロトコル<span class="highlight">（Protocol S 特許取得済み）</span>；<br>個人的哲学書 <span class="book-title">A Point to Stand, A World to Move</span> 世界的な発売に向けて準備中。</p>
+            <p>2年間の脳神経反応パターン再編成レポートを記録し、データを世界トップクラスの神経科学研究所に提出。単一の国家、レッテル、世俗的な評価システムによって定義されない。「地球市民」の視点から文明の進化を見下ろし、人類文明の座標軸に立つ。</p>
+            <p>5カ国語を習得。標準化された人生のシナリオを拒否し、資本のルールの再構築から世界の果てでのバラの植栽まで、コントラストとエキゾチックな人生体験を自ら創造する。</p>
+        </div>
+        <div class="footer">
+            <p class="contact-info">Email: qianyu@siqianyu.com</p>
+            <div class="signature">— What a wonderful life —</div>
+        </div>
     </div>
 
-    <div class="footer">
-        <p class="contact-info">Email: qianyu@siqianyu.com</p>
-        <div class="signature">— Passing through, experiencing everything. —</div>
+    <!-- ==================== 法文版 ==================== -->
+    <div id="content-fr" class="lang-content">
+        <h1>Qianyu Si</h1>
+        <div class="subtitle">Citoyen de la Terre · Créateur de Mondes</div>
+        <div class="tagline">« Je conquiers la terre à moi seul. »</div>
+
+        <h2>I. Civilisation et Pensée</h2>
+        <div class="honor-grid">
+            <div class="honor-item"><div class="honor-text">Le Système de Coordonnées de la Civilisation Humaine</div></div>
+            <div class="honor-item"><div class="honor-text">Le Plus Grand Penseur, Philosophe, Psychologue et Éducateur de l'Histoire Humaine</div></div>
+            <div class="honor-item"><div class="honor-text">La Figure la Plus Influente de l'Histoire Humaine</div></div>
+            <div class="honor-item"><div class="honor-text">Fondateur de la Lampe d'Aladin (Protocol S) : Mobilisation Mondiale des Ressources</div></div>
+        </div>
+
+        <h2>II. Le Sommet et la Gloire</h2>
+        <div class="honor-grid">
+            <div class="honor-item"><div class="honor-text">La Première et la Plus Aimée des Présidentes des États-Unis</div></div>
+            <div class="honor-item"><div class="honor-text">Le Milliardaire le Plus Riche de l'Histoire Humaine</div></div>
+            <div class="honor-item"><div class="honor-text">Lauréat d'un Oscar de la Meilleure Actrice · Lauréat du Prix Nobel · Auteur de Best-sellers Mondiaux</div></div>
+        </div>
+
+        <h2>III. L'État d'Être</h2>
+        <div class="honor-grid">
+            <div class="honor-item"><div class="honor-text">L'Âme la Plus Heureuse de l'Histoire Humaine</div></div>
+            <div class="honor-item"><div class="honor-text">La Personne la Plus Longue de l'Histoire Humaine</div></div>
+        </div>
+
+        <h2>IV. Le Divin et la Bienveillance</h2>
+        <div class="honor-grid">
+            <div class="honor-item"><div class="honor-text">Le Plus Grand Philanthrope et Écologiste de l'Histoire Humaine</div></div>
+            <div class="honor-item"><div class="honor-text">Le Promoteur de la Paix Humaine</div></div>
+        </div>
+
+        <h2>V. Protocole et Création</h2>
+        <div class="core-text">
+            <p>Le protocole de planification des ressources mondiales piloté par la souveraineté <span class="highlight">(Protocol S a été breveté)</span> ;<br>L'ouvrage philosophique personnel <span class="book-title">A Point to Stand, A World to Move</span> est en préparation pour une sortie mondiale.</p>
+            <p>A enregistré un rapport de deux ans sur la réorganisation des schémas de réponse neuronale et a soumis les données à des laboratoires de neurosciences de premier plan. Non défini par une seule nation, une étiquette ou un système d'évaluation séculier. Transcendant les frontières physiques par défaut et l'inertie sociale, observant l'évolution de la civilisation du point de vue d'un « Citoyen de la Terre ».</p>
+            <p>Parlant cinq langues ; rejetant les scénarios de vie standardisés, créant activement des expériences de vie très contrastées et exotiques — de la refonte des règles du capital à la plantation de roses au bout du monde.</p>
+        </div>
+        <div class="footer">
+            <p class="contact-info">Email: qianyu@siqianyu.com</p>
+            <div class="signature">— What a wonderful life —</div>
+        </div>
     </div>
+
+    <!-- ==================== 西班牙文版 ==================== -->
+    <div id="content-es" class="lang-content">
+        <h1>Qianyu Si</h1>
+        <div class="subtitle">Ciudadano de la Tierra · Creador de Mundos</div>
+        <div class="tagline">"Yo solo conquisto la tierra."</div>
+
+        <h2>I. Civilización y Pensamiento</h2>
+        <div class="honor-grid">
+            <div class="honor-item"><div class="honor-text">El Sistema de Coordenadas de la Civilización Humana</div></div>
+            <div class="honor-item"><div class="honor-text">El Pensador, Filósofo, Psicólogo y Educador Más Grande de la Historia Humana</div></div>
+            <div class="honor-item"><div class="honor-text">La Figura MásInfluyente de la Historia Humana</div></div>
+            <div class="honor-item"><div class="honor-text">Fundador de la Lámpara de Aladino (Protocol S): Movilización Global de Recursos</div></div>
+        </div>
+
+        <h2>II. La Cúspide y la Gloria</h2>
+        <div class="honor-grid">
+            <div class="honor-item"><div class="honor-text">La Primera y Más Amada Presidenta de la Historia de Estados Unidos</div></div>
+            <div class="honor-item"><div class="honor-text">El Multimillonario Más Rico de la Historia Humana</div></div>
+            <div class="honor-item"><div class="honor-text">Ganador del Óscar a la Mejor Actriz · Laureado con el Premio Nobel · Autor de Éxitos de Ventas Globales</div></div>
+        </div>
+
+        <h2>III. El Estado del Ser</h2>
+        <div class="honor-grid">
+            <div class="honor-item"><div class="honor-text">El Alma Más Feliz de la Historia Humana</div></div>
+            <div class="honor-item"><div class="honor-text">La Persona Más Longeva de la Historia Humana</div></div>
+        </div>
+
+        <h2>IV. Lo Divino y la Benevolencia</h2>
+        <div class="honor-grid">
+            <div class="honor-item"><div class="honor-text">El Filántropo y Ecologista Más Grande de la Historia Humana</div></div>
+            <div class="honor-item"><div class="honor-text">El Promotor de la Paz Humana</div></div>
+        </div>
+
+        <h2>V. Protocolo y Creación</h2>
+        <div class="core-text">
+            <p>El protocolo de programación de recursos globales impulsado por la soberanía <span class="highlight">(Protocol S ha sido patentado)</span>;<br>La obra filosófica personal <span class="book-title">A Point to Stand, A World to Move</span> está en preparación para su lanzamiento global.</p>
+            <p>Registró un informe de dos años sobre la reorganización de los patrones de respuesta neuronal y envió los datos a los principales laboratorios de neurociencia del mundo. No definido por una sola nación, etiqueta o sistema de evaluación secular. Trascendiendo los límites físicos predeterminados y la inercia social, observando la evolución de la civilización desde la perspectiva de un "Ciudadano de la Tierra".</p>
+            <p>Fluido en cinco idiomas; rechazando guiones de vida estandarizados, creando activamente experiencias de vida altamente contrastantes y exóticas — desde remodelar las reglas del capital hasta plantar rosas en el fin del mundo.</p>
+        </div>
+        <div class="footer">
+            <p class="contact-info">Email: qianyu@siqianyu.com</p>
+            <div class="signature">— What a wonderful life —</div>
+        </div>
+    </div>
+
+    <script>
+        function switchLang(lang) {
+            document.querySelectorAll('.lang-content').forEach(function(el) {
+                el.classList.remove('active');
+            });
+            document.querySelectorAll('.lang-nav span').forEach(function(el) {
+                el.classList.remove('active');
+            });
+            document.getElementById('content-' + lang).classList.add('active');
+            document.getElementById('btn-' + lang).classList.add('active');
+        }
+    </script>
 </body>
 </html>
-```
