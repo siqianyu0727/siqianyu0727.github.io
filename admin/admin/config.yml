@@ -1,0 +1,21 @@
+backend:
+  name: github
+  repo: siqianyu0727/siqianyu0727.github.io 
+  branch: main
+  base_url: https://decap-cms-oauth.netlify.app
+  auth_endpoint: /auth
+  client_id: Ov23liok0YGBOpo3PpeJ
+
+media_folder: "images"
+public_folder: "/images"
+
+collections:
+  - name: "thoughts"
+    label: "思想朋友圈"
+    folder: "thoughts"
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{hour}}{{minute}}-{{slug}}"
+    fields:
+      - { label: "标题 (可以随便写一句)", name: "title", widget: "string" }
+      - { label: "发布时间", name: "date", widget: "datetime", format: "YYYY-MM-DD HH:mm" }
+      - { label: "正文内容", name: "body", widget: "markdown" }
