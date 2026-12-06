@@ -10,6 +10,7 @@
         .entry { background: #fff; border: 1px solid #eaeaea; padding: 25px; margin-bottom: 20px; border-left: 3px solid #8a7b66; box-shadow: 0 4px 12px rgba(0,0,0,0.02); }
         .date { font-size: 0.9em; color: #888; font-style: italic; margin-bottom: 10px; }
         .content { color: #333; font-size: 1.05em; white-space: pre-wrap; }
+        .content img { max-width: 100%; height: auto; border-radius: 6px; margin: 15px 0; display: block; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
         .back { display: inline-block; margin-top: 40px; color: #555; text-decoration: none; border-bottom: 1px solid #555; }
         
         /* 隐藏纯文本源代码 */
@@ -19,37 +20,37 @@
 <body>
     <h1>思想录 · Thoughts</h1>
     
-    <!-- 这是给网页显示用的容器 -->
+    <!-- 网页展示区 -->
     <div id="thoughts-container"></div>
 
     <a href="index.html" class="back">← 返回主页</a>
 
-    <!-- 🚨 你的私人记事本（在这个标签里写东西） -->
+    <!-- 🚨 你的私人记事本（以后只改这里面的字） -->
     <div id="raw-data">
 2026年12月5日
-人类一方面祈求永生，一方面又极尽地挥霍浪费时间。真正的永生，是把时间用来极致地丰富人生体验。
+今天在清迈的泳池游了十圈，感觉能量非常通透。
+[图片: 1.jpg]
+这张照片记录了这个瞬间。
 
 2026年12月6日
-真正的慈悲不需要留名，只要看到那些朴实善良的人发自肺腑的开心，我就感到踏实。
-
-2026年12月7日
-我是我自己的缪斯。我先勾勒出最高维度的自己，然后再按照我想成为的样子活出来。
+外面淅淅沥沥下了一天雨的灰蒙蒙的湿冷的雨天。一个人在室内听张学友的李香兰以及对饱受人间疾苦的人类的悲痛
     </div>
 
     <!-- 自动排版代码 -->
     <script>
         const rawData = document.getElementById('raw-data').innerText.trim();
-        
-        // 按空行切分每一条动态
         const entries = rawData.split(/\n\s*\n/);
-        
         const container = document.getElementById('thoughts-container');
         
         entries.forEach(entry => {
             const lines = entry.trim().split('\n');
             if (lines.length >= 2) {
                 const date = lines[0];
-                const content = lines.slice(1).join('\n');
+                let content = lines.slice(1).join('\n');
+                
+                // 识别图片标记 [图片: 文件名.jpg]
+                const imgRegex = /\[图片:\s*(.+?)\]/g;
+                content = content.replace(imgRegex, '<img src="images/$1" alt="配图">');
                 
                 const div = document.createElement('div');
                 div.className = 'entry';
