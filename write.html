@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>写下此刻的思想</title>
+    <style>
+        body { font-family: "Georgia", "Songti SC", serif; max-width: 760px; margin: 0 auto; padding: 60px 30px; background: #fbfbf9; color: #111; }
+        h1 { font-size: 1.8em; margin-bottom: 20px; border-bottom: 2px solid #000; padding-bottom: 10px; }
+        input[type="text"] { width: 100%; padding: 15px; font-size: 1.2em; margin-bottom: 20px; border: 1px solid #ccc; background: #fff; box-sizing: border-box; font-family: inherit; }
+        textarea { width: 100%; height: 300px; padding: 15px; font-size: 1.1em; line-height: 1.8; border: 1px solid #ccc; background: #fff; box-sizing: border-box; font-family: inherit; resize: vertical; }
+        button { background: #111; color: #fff; padding: 15px 30px; font-size: 1.1em; border: none; cursor: pointer; margin-top: 20px; letter-spacing: 2px; }
+        button:hover { background: #333; }
+        .preview { margin-top: 40px; padding: 20px; background: #fff; border: 1px dashed #ccc; display: none; }
+        .preview h3 { font-size: 1.3em; margin-top: 0; }
+        .preview p { white-space: pre-wrap; line-height: 1.8; font-size: 1.1em; }
+        .note { font-size: 0.9em; color: #888; margin-top: 20px; font-style: italic; }
+    </style>
+</head>
+<body>
+    <h1>写下此刻的思想</h1>
+    <p>在这里写下你的感悟，完成后点击生成，即可复制你的专属代码。</p>
+
+    <input type="text" id="title" placeholder="标题（例如：2026-12-05 关于人生的思考）">
+    <textarea id="content" placeholder="在这里写下你的思想正文..."></textarea>
+    
+    <button onclick="generateCode()">生成并复制</button>
+
+    <div class="preview" id="previewArea">
+        <h3>生成的内容：</h3>
+        <p id="previewContent"></p>
+    </div>
+
+    <p class="note">生成后，你只需打开 GitHub，新建一个文件（比如：thoughts/2026-12-05-感悟.md），然后把生成的内容粘贴进去即可。</p>
+
+    <script>
+        function generateCode() {
+            const title = document.getElementById('title').value || '无题';
+            const content = document.getElementById('content').value;
+            const date = new Date().toISOString().split('T')[0];
+
+            // 生成符合你 thoughts.html 抓取格式的 Markdown 文本
+            const markdown = `---\ntitle: "${title}"\ndate: "${date}"\n---\n${content}`;
+
+            // 复制到剪贴板
+            navigator.clipboard.writeText(markdown).then(() => {
+                document.getElementById('previewContent').innerText = markdown;
+                document.getElementById('previewArea').style.display = 'block';
+                alert('已复制到剪贴板！现在你可以去 GitHub 粘贴了。');
+            }).catch(err => {
+                alert('自动复制失败，请手动全选下方生成的内容复制。');
+            });
+        }
+    </script>
+</body>
+</html>
